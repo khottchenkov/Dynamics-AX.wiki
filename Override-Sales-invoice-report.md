@@ -39,9 +39,6 @@ Once this is done, the next step is to switch the Sales invoice controller to th
     [ExtensionOf(classStr(SalesInvoiceController))]
     final class ANASalesInvoiceControllerClass_Extension
     {
-        private UnknownNoYes    anaIsRentalOrderInvoice;
-        private AMRentTable     amRentTable;
-
         protected void initFormLetterReport()
         {
             if (this.printMgmtDocumentType() == PrintMgmtDocumentType::ANARentalOrderInvoice)
@@ -56,17 +53,46 @@ Once this is done, the next step is to switch the Sales invoice controller to th
 
             next initFormLetterReport();
         }
+
         public PrintMgmtDocumentType printMgmtDocumentType()
         {
             PrintMgmtDocumentType   ret;
         
             ret = next printMgmtDocumentType();
 
-            if (<our_custom_case>)
+            if (this.anaIsCustomInvoice())
             {
                 ret = PrintMgmtDocumentType::<New_Custom_Type>;
             }
 
             return ret;
+        }
+
+        private boolean anaIsCustomInvoice()
+        {
+            // Case when running from the Form
+            if (this.parmArgs() &&
+                this.parmArgs().record() &&
+                this.parmArgs().dataset() == tableNum(CustInvoiceJour))
+            {
+                CustInvoiceJour     custInvoiceJourLocal = this.parmArgs().record() as CustInvoiceJour;
+
+                if (<Custom_Case>)
+                {
+                    return true;
+                }
+            }
+
+            // Case when running from posting
+            if (classIdGet(this.parmArgs().caller()) == classNum(SalesInvoiceJournalPrint))
+            {
+                SalesInvoiceJournalPrint salesInvoiceJournalPrintLocal = this.parmArgs().caller();
+                SalesTable               salesTableLocal = salesInvoiceJournalPrintLocal.parmSalesTable();
+
+                if (<Custom_Case>)
+                {
+                    return true;
+                }
+            }
         }
     }
