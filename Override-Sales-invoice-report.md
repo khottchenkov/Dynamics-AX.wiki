@@ -1,5 +1,4 @@
-# Override Sales invoice report
-## Summary
+# Summary
 
 A typical task in D365 is to override the design of the Sales invoice report.
 This is possible with only one way - to make a duplicated SSRS report and override standard report to run a new report.
@@ -7,7 +6,7 @@ The new report can be registered in the Print management as a new design so that
 
 Also there is sometimes a need to run different reports based on some identified on the Invoice record. With this need, there is no solution for the pure setup as system can handle only 1 active report design per 1 type. So some coding is required.
 
-## Solution
+# Solution
 
 The solution is to create a brand new Print management type and assign the new report to that type, plus add logic that will change identify the report type on the fly.
 * see [How to add new Report type to Print management setup](https://robscode.onl/d365-how-to-add-a-custom-form-letter-report-type/)
@@ -15,7 +14,7 @@ The solution is to create a brand new Print management type and assign the new r
 
 Once this is done, the next step is to switch the Sales invoice controller to the other type on the fly. For that there are also several options.
 
-### Create a new menu items and refer those to a new child controller class.
+## Create a new menu items and refer those to a new child controller class.
 
     public final class ANASalesInvoiceController extends SalesInvoiceController
     {
@@ -35,7 +34,7 @@ Once this is done, the next step is to switch the Sales invoice controller to th
         }
     }
 
-### Use existing menu items and extend the existing SalesInvoiceController
+## Use existing menu items and extend the existing SalesInvoiceController
 
     [ExtensionOf(classStr(SalesInvoiceController))]
     final class ANASalesInvoiceControllerClass_Extension
